@@ -7,9 +7,10 @@ interface HeaderProps {
   subtitle: string;
   showAddButton?: boolean;
   onAddClick?: () => void;
+  currentPage?: 'main' | 'time-bookings' | 'leave-management';
 }
 
-export default function Header({ title, subtitle, showAddButton = false, onAddClick }: HeaderProps) {
+export default function Header({ title, subtitle, showAddButton = false, onAddClick, currentPage }: HeaderProps) {
   return (
     <div className="bg-white shadow-lg border-b-4" style={{borderBottomColor: 'var(--brand-color)'}}>
       <div className="max-w-7xl mx-auto px-4 py-6">
@@ -33,22 +34,56 @@ export default function Header({ title, subtitle, showAddButton = false, onAddCl
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <Link href="/api-doc">
-              <Button
-                label="API Docs"
-                icon="pi pi-book"
-                outlined
-                style={{borderColor: 'var(--brand-color)', color: 'var(--brand-color)'}}
-                className="hover:bg-gray-50 transition-colors"
-              />
-            </Link>
-            {showAddButton && onAddClick && (
-              <Button
-                label="Add New User"
+            {currentPage === 'main' && (
+              <>
+                <Link href="/time-bookings">
+                  <Button
+                    label="Time Bookings"
+                    icon="pi pi-clock"
+                    outlined
+                    style={{borderColor: 'var(--brand-color)', color: 'var(--brand-color)'}}
+                  />
+                </Link>
+                <Link href="/leave-management">
+                  <Button
+                    label="Leave Management"
+                    icon="pi pi-calendar"
+                    outlined
+                    style={{borderColor: 'var(--brand-color)', color: 'var(--brand-color)'}}
+                  />
+                </Link>
+                <Link href="/api-doc">
+                  <Button
+                    label="API Docs"
+                    icon="pi pi-book"
+                    outlined
+                    style={{borderColor: 'var(--brand-color)', color: 'var(--brand-color)'}}
+                  />
+                </Link>
+
+                <Link href="/add-user">
+                  <Button
+                    label="Add New User"
+                    icon="pi pi-user-plus"
+                    style={{backgroundColor: 'var(--brand-color)', borderColor: 'var(--brand-color)'}}
+                  />
+                </Link>
+              </>
+            )}
+            {currentPage === 'time-bookings' && onAddClick && (
+              <Button 
+                label="Add New Booking"
                 icon="pi pi-plus"
                 onClick={onAddClick}
                 style={{backgroundColor: 'var(--brand-color)', borderColor: 'var(--brand-color)'}}
-                className="hover:opacity-90 transition-opacity"
+              />
+            )}
+            {currentPage === 'leave-management' && onAddClick && (
+              <Button 
+                label="Add New Leave"
+                icon="pi pi-plus"
+                onClick={onAddClick}
+                style={{backgroundColor: 'var(--brand-color)', borderColor: 'var(--brand-color)'}}
               />
             )}
           </div>

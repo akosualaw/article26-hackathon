@@ -63,6 +63,22 @@ export const getApiDocs = async () => {
               created_at: { type: "string", format: "date-time" },
             },
           },
+          TimeBooking: {
+            type: "object",
+            properties: {
+              id: { type: "number" },
+              user_id: { type: "number" },
+              booking_account_id: { type: "number" },
+              date: { type: "string", format: "date" },
+              start_time: { type: "string", format: "time" },
+              end_time: { type: "string", format: "time" },
+              comment: { type: "string" },
+              created_at: { type: "string", format: "date-time" },
+              user_name: { type: "string" },
+              booking_account_name: { type: "string" },
+              project_name: { type: "string" }
+            },
+          },
           Error: {
             type: "object",
             properties: {

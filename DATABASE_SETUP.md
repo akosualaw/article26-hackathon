@@ -94,6 +94,33 @@ npm run dev
 
 ## Database Schema
 
+### Leave Requests Table
+| Column | Type | Constraints |
+|--------|------|-------------|
+| id | SERIAL | PRIMARY KEY |
+| user_id | INTEGER | REFERENCES users(id) |
+| start_date | DATE | NOT NULL |
+| end_date | DATE | NOT NULL |
+| leave_type | leave_type | NOT NULL |
+| status | leave_status | NOT NULL DEFAULT 'pending' |
+| comment | TEXT | |
+| created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP |
+| updated_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP |
+
+### Leave Balances Table
+| Column | Type | Constraints |
+|--------|------|-------------|
+| id | SERIAL | PRIMARY KEY |
+| user_id | INTEGER | REFERENCES users(id) |
+| year | INTEGER | NOT NULL |
+| vacation_total | INTEGER | NOT NULL DEFAULT 30 |
+| vacation_used | INTEGER | NOT NULL DEFAULT 0 |
+| special_total | INTEGER | NOT NULL DEFAULT 5 |
+| special_used | INTEGER | NOT NULL DEFAULT 0 |
+| created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP |
+| updated_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP |
+| | | UNIQUE(user_id, year) |
+
 ### Departments Table
 | Column | Type | Constraints |
 |--------|------|-------------|

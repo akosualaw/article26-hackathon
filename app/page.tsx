@@ -111,10 +111,11 @@ export default function Home() {
       <Toast ref={toast} />
       
       <Header 
-        title="Article 26 Hackathon Setup"
+        title="Timely"
         subtitle="Manage your team members and participants"
         showAddButton={true}
         onAddClick={handleAddUser}
+        currentPage="main"
       />
 
       {/* Main Content */}
